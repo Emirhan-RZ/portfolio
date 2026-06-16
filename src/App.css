@@ -1,0 +1,467 @@
+/* Google Fonts'tan fütüristik ve kodlama fontlarını çekiyoruz */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+/* Genel Sıfırlama */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: none !important;
+  outline: none !important;
+  text-decoration: none;
+}
+
+/* Hareketli Arka Plan */
+body {
+  background: linear-gradient(-45deg, #0a0a0a, #1a0000, #3d0000, #000000);
+  background-size: 400% 400%;
+  animation: waveEffect 12s ease infinite;
+  color: #ffffff;
+  overflow: hidden; 
+}
+
+@keyframes waveEffect {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ana Uygulama Konteyneri */
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tüm Sayfaları Yanyana Tutan Yatay Şerit */
+.slider-container {
+  display: flex;
+  width: 400vw; 
+  height: 100vh;
+}
+
+/* Her Bir Sayfa Ortak Özellikleri */
+.page {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column; 
+  z-index: 10;
+  position: relative;
+}
+
+/* YÖNLENDİRME BUTONLARI */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+  opacity: 1; 
+  visibility: visible;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 51, 51, 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn { left: 30px; }
+.next-btn { right: 30px; }
+
+
+/* ---------------- 1. SAYFA (GİRİŞ) CSS ---------------- */
+.intro-page {
+  padding: 18vh 0 0 150px; 
+  justify-content: flex-start;
+}
+.intro-text { max-width: 750px; }
+.eyebrow { font-size: 1.5rem; color: #aaaaaa; margin-bottom: 5px; letter-spacing: 2px; font-weight: 300; }
+.name { font-size: 4.5rem; font-weight: 800; margin-bottom: 10px; line-height: 1.1; }
+.highlight { color: #ff3333; }
+.intro-page h2 { font-size: 1.8rem; color: #dddddd; margin-bottom: 25px; font-weight: 500; letter-spacing: 1px; }
+.desc { font-size: 1.1rem; color: #bbbbbb; line-height: 1.8; margin-bottom: 40px; }
+.hint { font-size: 1rem; color: #ff5555; font-weight: 600; letter-spacing: 1px; animation: slidePulse 2s infinite ease-in-out; display: inline-block; }
+
+@keyframes slidePulse {
+  0% { opacity: 0.6; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(10px); }
+  100% { opacity: 0.6; transform: translateX(0); }
+}
+
+
+/* ---------------- 2. SAYFA (HAKKIMDA) CSS ---------------- */
+.about-page {
+  padding: 12vh 150px; 
+  justify-content: flex-start;
+}
+
+.section-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+
+.typing-text {
+  background: linear-gradient(to right, #ffffff, #ff5555);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  letter-spacing: 2px;
+  width: 0;
+}
+
+.typing-text.active-typing {
+  animation: typewriter 1.2s steps(12, end) forwards;
+  animation-delay: 0.5s;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 10px; 
+  height: 3.2rem; 
+  background-color: #ff3333;
+  margin-left: 14px; 
+  box-shadow: 0 0 12px rgba(255, 51, 51, 0.8);
+  animation: blinkCursor 0.8s infinite step-end;
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 310px; } 
+}
+
+@keyframes blinkCursor {
+  from, to { background-color: transparent; box-shadow: none; }
+  50% { background-color: #ff3333; box-shadow: 0 0 12px rgba(255, 51, 51, 0.8); }
+}
+
+.about-grid {
+  display: flex;
+  gap: 50px;
+  max-width: 1200px;
+}
+
+.about-text-box, .about-info-box {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.about-text-box { flex: 3; }
+.about-text-box p {
+  font-size: 1.15rem;
+  color: #cccccc;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  padding-left: 20px;
+  border-left: 2px solid rgba(255, 51, 51, 0.4);
+}
+.about-text-box strong { color: #ffffff; }
+.about-info-box { flex: 2; display: flex; flex-direction: column; justify-content: space-between; }
+.info-item { display: flex; align-items: center; gap: 15px; font-size: 1.2rem; color: #eeeeee; margin-bottom: 25px; }
+.info-icon { color: #ff3333; }
+.social-buttons { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
+.social-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; border-radius: 10px; font-size: 1.1rem; font-weight: 600; color: #ffffff; transition: all 0.3s ease; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+.social-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+.mail:hover { background: #ff3333; border-color: #ff3333; }
+.linkedin:hover { background: #0077b5; border-color: #0077b5; }
+.github:hover { background: #333333; border-color: #ffffff; }
+
+
+/* ================= 3. SAYFA: 3D YETENEKLER STİLLERİ ================= */
+.skills-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  /* GÜNCELLEME: Sol boşluğu 100px'den 160px'e çıkardık ki ok butonuna çarpmasın */
+  padding: 12vh 0 0 180px; 
+  background: transparent;
+}
+
+.skills-content {
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* === YENİ: 3D Katmanlı Başlık Efekti === */
+.skills-main-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: #ffffff;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 4px;
+  /* Yazıya gerçek bir 3D blok görünümü veren gölgelendirme */
+  text-shadow: 
+    0 1px 0 #cccccc, 
+    0 2px 0 #bbbbbb, 
+    0 3px 0 #aaaaaa, 
+    0 4px 0 #999999, 
+    0 5px 0 #888888, 
+    0 8px 15px rgba(255, 51, 51, 0.4);
+  transition: all 0.3s ease;
+  transform: perspective(500px) rotateX(10deg);
+  cursor: default;
+}
+
+/* Başlığın üzerine gelince ışıklanıp öne doğru kalkması */
+.skills-main-title:hover {
+  transform: perspective(500px) rotateX(0deg) translateY(-5px);
+  color: #ffffff; /* Yazının ana rengi pırıl pırıl beyaz */
+  text-shadow: 
+    0 1px 0 #ff8888, 
+    0 2px 0 #ff5555, 
+    0 3px 0 #ff2222, 
+    0 4px 0 #cc0000, 
+    0 5px 20px rgba(255, 51, 51, 0.9),
+    0 0 40px rgba(255, 100, 0, 0.6); /* Kırmızıyla mükemmel uyan altın/turuncu neon yansıması */
+}
+
+/* 3D Perspektif Konteyneri (4 Kart için ayarlandı) */
+.skills-grid {
+  display: flex;
+  gap: 25px; /* Kartlar arası boşluğu 4 kart sığsın diye biraz kıstık */
+  perspective: 2000px; 
+}
+
+/* İzometrik 3D Kartlar */
+.skills-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(255, 51, 51, 0.5);
+  padding: 35px 20px; /* 4 kart yan yana sığsın diye iç boşluklar ayarlandı */
+  border-radius: 20px;
+  
+  transform-style: preserve-3d;
+  transform: rotateY(-20deg) rotateX(5deg) translateZ(-50px);
+  box-shadow: -15px 15px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s ease, border-color 0.3s ease;
+}
+
+/* 4 Kartlı Merdiven Efekti */
+.skills-card:nth-child(1) { margin-top: 0; }
+.skills-card:nth-child(2) { margin-top: 45px; }
+.skills-card:nth-child(3) { margin-top: 90px; }
+.skills-card:nth-child(4) { margin-top: 135px; }
+
+/* Fareyle Üzerine Gelince Kartın Öne Fırlaması */
+.skills-card:hover {
+  transform: rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.03); 
+  box-shadow: 0 20px 40px rgba(255, 51, 51, 0.15), 0 0 20px rgba(255, 51, 51, 0.2);
+  border-color: rgba(255, 51, 51, 0.8);
+  z-index: 20;
+}
+
+/* Kart Başlığı */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+  transform: translateZ(30px); 
+}
+
+.skills-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.4rem; /* 4 karta sığması için font biraz zarifleştirildi */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.card-icon {
+  color: #ff3333;
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 0 8px rgba(255, 51, 51, 0.6));
+}
+
+/* Yetenek Listesi */
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transform: translateZ(20px); 
+}
+
+.skills-list li {
+  font-family: 'Fira Code', monospace; 
+  font-size: 1.1rem; /* Yazıları biraz büyüttük */
+  font-weight: 700; /* Kalınlığı 500'den 700'e (Bold) çıkardık */
+  color: #eaeaea; /* Soluk griden çıkarıp daha belirgin bir beyaza çektik */
+  position: relative;
+  padding-left: 20px;
+  letter-spacing: 0.5px; /* Daha okunaklı olması için harf arasını çok hafif açtık */
+  transition: color 0.3s ease, padding-left 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.skills-list li::before {
+  content: '/>';
+  font-family: 'Fira Code', monospace;
+  position: absolute;
+  left: -10px;
+  color: #ff3333;
+  opacity: 0;
+  transition: opacity 0.3s ease, left 0.3s ease;
+}
+
+.skills-list li:hover {
+  color: #ffffff;
+  padding-left: 25px;
+  transform: translateZ(15px); 
+  text-shadow: 0 0 10px rgba(255, 51, 51, 0.6); /* Üzerine gelinen dil isminin arkasına hafif kırmızı ışık eklendi */
+}
+
+.skills-list li:hover::before {
+  opacity: 1;
+  left: 0;
+}
+
+/* ================= 4. SAYFA: PROJELER STİLLERİ (DÜZELTİLDİ) ================= */
+.projects-page {
+  display: flex;
+  flex-direction: column;        /* ← DÜZELTME: column yaptık, başlık üstte kalır */
+  align-items: center;
+  justify-content: center;       /* ← dikey ortalama artık doğru çalışır */
+  padding: 60px 80px 60px 160px; /* ← üst/alt padding eklendi, sıkışma bitti */
+  background: transparent;
+  min-height: 100vh;             /* ← sayfanın tamamını kullan */
+  box-sizing: border-box;
+}
+
+.projects-content {
+  width: 100%;
+  max-width: 1300px;
+  /* transform: translateY(-3vh) KALDIRILDI — yamukluğun ana sebebiydi */
+}
+
+/* Başlık */
+.projects-content h2 {
+  margin-bottom: 40px;           /* ← başlık ile grid arası nefes aldı */
+}
+
+/* 2x2 Bento Izgara Sistemi */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 0;                 /* ← h2'nin margin-bottom'ı yeterli */
+}
+
+/* Glassmorphism Proje Kartı */
+.project-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid rgba(255, 51, 51, 0.4);
+  padding: 30px 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  display: flex;                 /* ← kart içi düzen için */
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-top-color: #ff3333;
+  box-shadow: 0 20px 40px rgba(255, 51, 51, 0.2), inset 0 0 20px rgba(255, 51, 51, 0.05);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.project-icon {
+  color: #ff3333;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 51, 51, 0.08);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 51, 51, 0.15);
+}
+
+.project-link {
+  color: #888888;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.project-link:hover {
+  color: #ffffff;
+  transform: scale(1.15) translateY(-3px);
+  filter: drop-shadow(0 0 10px #ff3333);
+}
+
+.project-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.7rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.project-card p {
+  color: #bbbbbb;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  /* height: 50px KALDIRILDI — metni kesiyordu, kartlar flex ile hizalanır */
+  flex-grow: 1;                  /* ← tag'ler her zaman alta yapışır */
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;              /* ← tag'leri her zaman kart altına iter */
+}
+
+.project-tags span {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ff5555;
+  background: rgba(255, 51, 51, 0.08);
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 51, 51, 0.2);
+  transition: all 0.3s ease;
+}
+
+.project-tags span:hover {
+  background: rgba(255, 51, 51, 0.2);
+  color: #ffffff;
+}
