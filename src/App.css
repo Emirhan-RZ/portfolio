@@ -552,8 +552,9 @@ body {
   .skills-list li { font-size: 1rem; }
 
   /* Proje Kartları - Tek Sütun ve Daha Kompakt */
+
   .project-card { padding: 25px; }
   .project-card h3 { font-size: 1.4rem; }
   .project-card p { height: auto; font-size: 0.95rem; margin-bottom: 15px; }
   .project-icon { width: 45px; height: 45px; }
-} /* ← En
+}
