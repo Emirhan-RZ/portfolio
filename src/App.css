@@ -465,3 +465,95 @@ body {
   background: rgba(255, 51, 51, 0.2);
   color: #ffffff;
 }
+
+/* ==========================================================================
+   ================= RESPONSIVE (MOBİL & TABLET UYUMU) =================
+   ========================================================================== */
+
+/* Kaydırma Çubuğunu Gizle (Sade görünüm için) */
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- TABLET VE KÜÇÜK BİLGİSAYARLAR (max-width: 1100px) --- */
+@media (max-width: 1100px) {
+  /* Sol boşlukları (padding) daraltıyoruz ki ok butonları metne girmesin */
+  .intro-page { padding: 15vh 5vw 0 100px; }
+  .about-page { padding: 12vh 5vw 0 100px; }
+  .skills-page { padding: 12vh 5vw 0 100px; }
+  .projects-page { padding: 8vh 5vw 5vh 100px; }
+
+  /* Hakkımda sayfası kutularını alt alta alıyoruz */
+  .about-grid {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* Projeler sayfasını tek sütun yapıyoruz */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Yetenekler Sayfası 3D Merdiven efektini 2x2 grid'e çeviriyoruz */
+  .skills-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    perspective: none; /* 3D derinliği tablet için iptal ediyoruz */
+  }
+  .skills-card {
+    min-width: 45%; /* İkişerli sığması için */
+    transform: none; /* Yan duruşu iptal et */
+    margin-top: 0 !important; /* Merdiven boşluklarını sıfırla */
+  }
+  .skills-card:hover {
+    transform: translateY(-8px); /* Sadece yukarı kalkma efekti kalsın */
+  }
+}
+
+
+/* --- MOBİL TELEFONLAR (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* Sayfaların mobil ekranda dikey olarak kaydırılabilmesini sağla */
+  .page {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 80px; 
+  }
+
+  /* Ok Butonlarını Küçült ve İyice Kenara Yasla */
+  .nav-btn { padding: 10px; }
+  .prev-btn { left: 10px; }
+  .next-btn { right: 10px; }
+
+  /* Sayfa Boşluklarını (Padding) Mobil İçin Optimize Et */
+  /* Soldan 60px bırakıyoruz ki sol ok butonu yazının üstüne binmesin */
+  .intro-page { padding: 12vh 20px 0 60px; }
+  .about-page { padding: 10vh 20px 0 60px; }
+  .skills-page { padding: 10vh 20px 0 60px; }
+  .projects-page { padding: 8vh 20px 5vh 60px; }
+
+  /* Yazı Boyutlarını (Tipografi) Küçült */
+  .name { font-size: 2.8rem; }
+  .intro-page h2 { font-size: 1.4rem; }
+  .desc { font-size: 1rem; }
+  .skills-main-title, .section-title { 
+    font-size: 2.5rem; 
+    margin-bottom: 30px; 
+  }
+
+  /* Hakkımda Kutuları */
+  .about-text-box, .about-info-box { padding: 25px; }
+  .about-text-box p { font-size: 1rem; margin-bottom: 15px; }
+
+  /* Yetenekler Kartları - Tek Sütun */
+  
+  .skills-card { min-width: 100%; padding: 25px; }
+  .skills-card h3 { font-size: 1.3rem; }
+  .skills-list li { font-size: 1rem; }
+
+  /* Proje Kartları - Tek Sütun ve Daha Kompakt */
+  .project-card { padding: 25px; }
+  .project-card h3 { font-size: 1.4rem; }
+  .project-card p { height: auto; font-size: 0.95rem; margin-bottom: 15px; }
+  .project-icon { width: 45px; height: 45px; }
+} /* ← En
